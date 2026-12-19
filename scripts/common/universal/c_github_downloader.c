@@ -6,8 +6,7 @@
  *
  * Fetches a release asset straight onto the SD card, without a PC:
  *   - a few presets (GodMode9_RefFix, o3ds-rec's recorder and SD bench, the Dropbox
- *     sync script, this script's own update, which on 3DS also refreshes
- *     reboot_gm9.c), each with its usual destination,
+ *     sync script, this script's own update), each with its usual destination,
  *   - any public repository: type "owner/repo", pick a file of its latest
  *     release, pick where it goes (the destination is suggested from the file
  *     type: .firm -> /luma/payloads, .c -> Checkpoint's scripts, .3dsx -> /3ds,
@@ -316,7 +315,7 @@ char* p_label(int i)
     if (i == 3) {
         return "Dropbox sync script (dropbox.c)";
     }
-    return "Update this downloader (+ reboot_gm9)";
+    return "Update this downloader";
 }
 
 int p_3dsonly(int i)
@@ -358,19 +357,6 @@ void expand_dest(char* rel, char* dst)
     }
 }
 
-/* The other scripts of this fork that "Update this downloader" refreshes along
- * with itself, from the same release: reboot_gm9.c (3DS). An SD copy shadows
- * the one bundled in the app, so this is how it is updated without a new app
- * build. It needs an app with sys_reboot(), Checkpoint app-2 or newer. */
-int update_companions(void)
-{
-    char url[URLN];
-    char dest[PATHN];
-    sprintf(url, "%s%s/releases/latest/download/%s", GH_WEB, p_repo(NPRESET - 1), "reboot_gm9.c");
-    expand_dest("@/scripts/universal/reboot_gm9.c", dest);
-    return download_to(url, dest);
-}
-
 int run_preset(int i)
 {
     char url[URLN];
@@ -388,10 +374,6 @@ int run_preset(int i)
     }
     if (i == NPRESET - 1) {
         drop_old_name(); /* self-update: retire the old file name */
-        if (g_is3ds && !update_companions()) {
-            g_failed = 1;
-            return 0;
-        }
     }
     if (i == 0) {
         gui_message("Done. Hold START while powering on to\nopen it from the Luma3DS chainloader.");

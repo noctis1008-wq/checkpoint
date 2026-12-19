@@ -45,7 +45,6 @@ run 03b-preset-dropbox 3 y ok
 echo "/* old name */" > "$sd/scripts/universal/github_downloader.c"
 run 04-self-update 4 y ok
 [ -f "$sd/scripts/universal/c_github_downloader.c" ] || fail "self-update not saved"
-[ "$(cat "$sd/scripts/universal/reboot_gm9.c")" = "/* reboot */" ] || fail "reboot_gm9.c not updated with the downloader"
 [ ! -f "$sd/scripts/universal/github_downloader.c" ] || fail "old github_downloader.c not retired"
 run 05-custom-firm 5 test/proj 0 0 ok
 grep -q "\[PICK\] test/proj v1" "$work/05-custom-firm.out" || fail "asset list not shown"
