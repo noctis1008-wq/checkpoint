@@ -224,6 +224,20 @@ public:
     // ckpt_script_lower_priority in checkpoint_api.h for why the abort kill
     // switch depends on it. The step and the direction are platform numbers.
     virtual void lowerPriority(void) = 0;
+
+    /* ---- power ----------------------------------------------------------- */
+
+    // Asks the console for a full hardware reboot, the same request the Luma3DS
+    // Rosalina menu's "reboot" makes. It returns at once: the system then asks
+    // the app to close, the main loop ends, ScriptRunner::shutdown() aborts the
+    // run, and the console restarts from the boot ROM. Because the restart goes
+    // through the bootloader again, the buttons held at that moment pick what
+    // boots (Luma3DS: START for the payload menu, x_*.firm for X, ...), which
+    // is how a script gets the user into a payload such as GodMode9.
+    //
+    // 0 when the request was accepted, -1 where the platform does not offer
+    // this, otherwise a platform Result.
+    virtual int reboot(void) = 0;
 };
 
 #endif

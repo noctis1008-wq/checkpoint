@@ -543,6 +543,14 @@ namespace {
             }
         }
 
+        int reboot(void) override
+        {
+            // APT does the reset after it has closed the running app, so the
+            // main loop gets to tear down normally (and finish any write)
+            // before the console goes dark.
+            return (int)APT_HardwareResetAsync();
+        }
+
     private:
         int freeSlot(void) const
         {

@@ -10,3 +10,4 @@ dialog answers. See `host_sim.cpp`.
 - `run_dropbox.sh` — end-to-end test of `scripts/common/universal/dropbox.c`
   against `mock_dropbox.py`, a strict local stand-in for the Dropbox API.
 - `run_github.sh` — end-to-end test of `c_github_downloader.c` against `mock_github.py`.
+- `run_reboot.sh` — end-to-end test of `scripts/3ds/universal/reboot_gm9.c` (which button it asks for, per payload layout; no reboot without a yes).

@@ -716,6 +716,12 @@ void ckpt_app_root(struct ParseState* Parser, struct Value* ReturnValue, struct 
     ReturnValue->Val->Pointer = strToRet(Paths::checkpointRoot());
 }
 
+void ckpt_sys_reboot(struct ParseState* Parser, struct Value* ReturnValue, struct Value** Param, int NumArgs)
+{
+    Logging::info("[script] sys_reboot requested");
+    ReturnValue->Val->Integer = host().reboot();
+}
+
 void ckpt_script_lower_priority(void)
 {
     host().lowerPriority();

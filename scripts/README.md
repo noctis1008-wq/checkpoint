@@ -710,6 +710,19 @@ anything worth keeping in a bug report.
 `app_root()` returns the prefix in the form that platform's `fopen`/`stat` wants,
 which is the whole trick to writing one script for both consoles.
 
+| Signature | Returns |
+| --- | --- |
+| `int sys_reboot(void)` | `0` once the reboot is requested, `-1` on Switch, else a platform Result |
+
+`sys_reboot()` (3DS) asks for a full hardware reboot, the same one Rosalina's
+*Power off / reboot* menu does. The app closes on its own a moment later and the
+run is aborted with it, so make the call the script's last line and finish any
+writes first. The console restarts through the bootloader, so the buttons the
+user holds at that moment decide what boots: with Luma3DS, START opens the
+payload menu (skipped when `/luma/payloads` holds a single `.firm`), and a payload
+named `x_….firm` boots when X is held. Tell the user what to hold *before* calling
+it: see [`reboot_gm9.c`](3ds/universal/reboot_gm9.c).
+
 ### 7.11 Sealed storage
 
 For a credential a script has to keep between runs — an OAuth refresh token, an
@@ -1073,6 +1086,7 @@ gate before the console.
 | [`common/universal/dropbox.c`](common/universal/dropbox.c) | both | Backs up saves, then two-way syncs Checkpoint's backups with your own Dropbox (App-folder app, authorization-code sign-in, sealed refresh token); downloads land in the backup list, never in a live save. Setup guide: [`dropbox.md`](dropbox.md). |
 | [`common/universal/c_github_downloader.c`](common/universal/c_github_downloader.c) | both | Downloads a file from the latest release of any public GitHub repository onto the SD card (destination suggested by file type, written via a `.part` file), with presets for `GodMode9_RefFix.firm`, o3ds-rec's recorder (`Luma3DS-o3ds-rec.firm`) and SD bench (`sdbench.3dsx`) (3DS), `dropbox.c` and its own update. |
 | [`3ds/universal/update_reffix.c`](3ds/universal/update_reffix.c) | 3DS | One-touch update of `GodMode9_RefFix.firm` in `/luma/payloads/` (keeps a hotkey name such as `x_GodMode9_RefFix.firm`; refuses anything that is not a FIRM; replaces the old file only once the download is complete). |
+| [`3ds/universal/reboot_gm9.c`](3ds/universal/reboot_gm9.c) | 3DS | Reboots into `GodMode9_RefFix.firm`: finds it in `/luma/payloads/`, tells you which button to hold (START, or the hotkey its name carries, such as X for `x_GodMode9_RefFix.firm`), then reboots the console with `sys_reboot()`. |
 | [`3ds/universal/sharkive.c`](3ds/universal/sharkive.c) | 3DS | Cheat manager: downloads [Sharkive](https://github.com/FlagBrew/Sharkive)'s `3ds.json`, ticks cheats per title, writes `/cheats/<TITLEID>.txt` for the Luma3DS patcher. |
 | [`switch/universal/sharkive.c`](switch/universal/sharkive.c) | Switch | Same, for Atmosphere: resolves the build id and writes `/atmosphere/contents/<TITLEID>/cheats/<BUILDID>.txt`. |
 | [`3ds/universal/playcoins.c`](3ds/universal/playcoins.c) | 3DS | Sets Play Coins by editing `/gamecoin.dat` in the Home Menu shared extdata. The shortest real example of `sav_open_shared`. |
