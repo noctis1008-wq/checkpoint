@@ -320,10 +320,6 @@ namespace {
             }
         }
 
-        // Not offered on Switch: the API is for reaching a 3DS payload (Luma3DS
-        // picks one from the buttons held at boot), which has no Switch analogue.
-        int reboot(void) override { return -1; }
-
     private:
         // The security engine's device-unique key derivation: the two constants
         // below are public domain-separation labels (they are in this binary and

@@ -221,13 +221,6 @@ public:
         return true;
     }
     void lowerPriority(void) override {}
-    // Never reboots the build machine: reports success so a script's happy
-    // path runs to its end.
-    int reboot(void) override
-    {
-        printf("[sim] sys_reboot()\n");
-        return 0;
-    }
 };
 
 static SimHost g_host;

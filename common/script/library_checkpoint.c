@@ -246,14 +246,6 @@ struct LibraryFunction CheckpointFunctions[] =
     // one cross-platform script can build its config/temp paths without spelling a
     // per-console prefix. malloc'd; the script frees it.
     { ckpt_app_root,           "char* app_root(void);" },
-    // Full console reboot (3DS), for a script that sends the user into a boot
-    // payload: Luma3DS picks one from the buttons held as the console restarts,
-    // so tell the user what to hold BEFORE calling it. Returns 0 once the
-    // request is accepted, and the app then closes by itself within a moment —
-    // the run is aborted with it, so treat the return as the script's last
-    // line. Anything unsaved is lost. -1 on Switch (not offered), otherwise a
-    // platform Result and nothing happens.
-    { ckpt_sys_reboot,         "int sys_reboot(void);" },
     { NULL, NULL }
 };
 // clang-format on
