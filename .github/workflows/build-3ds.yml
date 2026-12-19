@@ -30,6 +30,7 @@ jobs:
           submodules: recursive
 
       - name: Build Checkpoint.3dsx
+        shell: bash
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           VMAJ=$(sed -n 's/^VERSION_MAJOR[[:space:]]*:=[[:space:]]*//p' Makefile)
